@@ -1,0 +1,60 @@
+/* Decorative art shares the hero's gentle pointer depth; the original hero stays intact. */
+.artwork-motion { position: relative; isolation: isolate; perspective: 1100px; pointer-events: auto; }
+.artwork-motion-depth { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; pointer-events: none; }
+.artwork-motion-depth > img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none; }
+.artwork-motion-glow { position: absolute; inset: 5%; border-radius: 50%; background: radial-gradient(ellipse at var(--art-glow-x,50%) var(--art-glow-y,50%),#8eb69b38,transparent 65%); opacity: 0; pointer-events: none; }
+.artwork-motion.community-tip-art { flex-shrink: 0; }
+
+/* Category links remain stationary. Only the sculpted icon and its glow move. */
+.landing-page #community + .faq { padding-top: 56px; }
+.landing-page .service-icons a { position: relative; isolation: isolate; border-radius: 16px; box-shadow: none; }
+.landing-page .service-icons a:hover { box-shadow: none; background: transparent; }
+.landing-page .service-tile::before { content: ''; position: absolute; top: -8px; left: 50%; width: 100px; height: 94px; transform: translateX(-50%); background: radial-gradient(ellipse,#8eb69b38,transparent 68%); opacity: 0; pointer-events: none; }
+.landing-page .service-tile-icon { position: relative; transform-style: preserve-3d; }
+.landing-page .service-tile-icon::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(125deg,#fff9,transparent 60%); opacity: 0; pointer-events: none; }
+.landing-page .service-tile-label { position: relative; }
+.landing-page .service-tile:focus-visible { outline: 2px solid #4d856b; outline-offset: -4px; }
+.landing-page .service-tile:focus-visible .service-tile-icon { box-shadow: 0 7px 18px #23534723,inset 0 1px 0 #fff; }
+.landing-page .public-nav a { position: relative; }
+.landing-page .public-nav a::after { content: ''; position: absolute; height: 2px; left: 0; right: 0; bottom: -7px; background: #4d856b; border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+.landing-page .public-nav a:hover { text-decoration: none; }
+.landing-page .public-nav a:is(:hover,:focus-visible)::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-page .hero-copy-block > * { animation: landing-enter .65s cubic-bezier(.2,.65,.3,1) both; }
+  .landing-page .hero-copy-block > :nth-child(2) { animation-delay: .07s; }
+  .landing-page .hero-copy-block > :nth-child(3) { animation-delay: .14s; }
+  .landing-page .hero-copy-block > :nth-child(4) { animation-delay: .21s; }
+  .landing-page .hero-copy-block > :nth-child(5) { animation-delay: .28s; }
+  :is(.landing-page,.workspace-choice-page,.auth-polished) [data-reveal] { transition: opacity .65s ease, translate .65s cubic-bezier(.2,.65,.3,1), border-color .25s ease, box-shadow .25s ease; }
+  :is(.landing-page,.workspace-choice-page,.auth-polished) [data-reveal="pending"] { opacity: 0; translate: 0 22px; }
+  :is(.landing-page,.workspace-choice-page,.auth-polished) [data-reveal="visible"] { opacity: 1; translate: 0 0; }
+  .landing-page .step-card:nth-child(2), .landing-page .role-access-card:nth-child(2) { transition-delay: .06s; }
+  .landing-page .step-card:nth-child(3), .landing-page .role-access-card:nth-child(3) { transition-delay: .12s; }
+  .landing-page .role-access-card:nth-child(4) { transition-delay: .18s; }
+  .landing-page :is(.step-card .round-icon,.role-card-icon,.button svg,.role-access-link svg,.faq-list details) { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .artwork-motion-depth { transform: rotateX(var(--art-rx,0deg)) rotateY(var(--art-ry,0deg)); transition: transform .35s cubic-bezier(.2,.65,.3,1); }
+  .artwork-motion-depth > img { translate: var(--art-x,0px) var(--art-y,0px); transition: translate .4s ease; }
+  .artwork-motion-glow { transition: opacity .35s ease; }
+  .artwork-motion:hover .artwork-motion-glow { opacity: 1; }
+  .artwork-motion .community-orbit-icon { transform: translate3d(calc(var(--art-x,0px) * -1),calc(var(--art-y,0px) * -1),48px); transition: transform .4s ease; }
+  .landing-page .service-tile-icon { transition: transform .3s cubic-bezier(.2,.65,.3,1),box-shadow .3s ease,border-color .3s ease; }
+  .landing-page .service-tile::before, .landing-page .service-tile-icon::after { transition: opacity .3s ease; }
+  .landing-page .service-tile:hover .service-tile-icon { transform: perspective(500px) rotateX(var(--art-rx,-3deg)) rotateY(var(--art-ry,5deg)) translateY(-6px) scale(1.07); border-color: #b1d3bd; box-shadow: 0 12px 20px -7px #16383242,inset 0 1px 0 #fff,inset 0 -3px 4px #8eb69b28; }
+  .landing-page .service-tile:hover::before, .landing-page .service-tile:hover .service-tile-icon::after { opacity: 1; }
+  .landing-page .service-tile:hover .service-tile-label { color: #0b2b26; }
+  .landing-page .step-card:hover { border-color: #a4c5af; box-shadow: 0 16px 35px -15px #23534735; }
+  .landing-page .step-card:hover .round-icon, .landing-page .role-access-card:hover .role-card-icon { transform: perspective(500px) translateY(-4px) rotateX(5deg) rotateY(-7deg); box-shadow: 0 12px 20px -9px #23534745,inset 0 1px 0 #fff; }
+  .landing-page .role-access-card:hover .role-access-link svg, .landing-page .button:hover svg { transform: translateX(3px); }
+  .landing-page .faq-list details:hover { border-color: #aacbb6; box-shadow: 0 8px 20px -12px #23534735; }
+}
+
+@keyframes landing-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.landing-page,.workspace-choice-page,.auth-polished) [data-reveal] { opacity: 1; translate: none; }
+  .artwork-motion-depth, .landing-page .service-tile-icon { transform: none; }
+  .artwork-motion-depth > img { translate: none; }
+}

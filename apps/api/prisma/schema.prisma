@@ -1,0 +1,425 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "mysql"
+  url = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  SOCIETY_ADMIN
+  RESIDENT
+  PROVIDER
+}
+enum MembershipStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+enum MediaKind {
+  REQUEST_ATTACHMENT
+  VERIFICATION_DOCUMENT
+}
+enum UserImageKind {
+  PROFILE
+  CNIC
+}
+enum Verification {
+  PENDING
+  VERIFIED
+  NEEDS_INFORMATION
+  REJECTED
+  SUSPENDED
+}
+enum RequestStatus {
+  MATCHING
+  QUOTES_RECEIVED
+  BOOKED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+enum QuoteStatus {
+  SUBMITTED
+  SELECTED
+  NOT_SELECTED
+  WITHDRAWN
+}
+enum BookingStatus {
+  AWAITING_CONFIRMATION
+  ACCEPTED
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  DISPUTED
+}
+enum CashStatus {
+  UNRECORDED
+  REPORTED
+  CONFIRMED
+  DISPUTED
+}
+enum CampaignStatus {
+  ACTIVE
+  CLOSED
+  CANCELLED
+}
+enum ComplaintStatus {
+  OPEN
+  UNDER_REVIEW
+  WAITING_FOR_RESIDENT
+  RESOLVED
+  ESCALATED
+  CLOSED
+}
+model User {
+  id String @id @default(cuid())
+  name String @db.VarChar(100)
+  email String @unique @db.VarChar(191)
+  passwordHash String @db.VarChar(255)
+  role Role
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  sessions Session[]
+  resetTokens PasswordResetToken[]
+  memberships SocietyMembership[]
+  provider ProviderProfile?
+  requests ServiceRequest[]
+  notifications InAppNotification[]
+  reviews Review[]
+  complaints Complaint[]
+  participations CampaignParticipation[]
+  audits AuditLog[]
+  media MediaAsset[]
+  images UserImage[]
+}
+model UserImage {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind UserImageKind
+  mimeType String @db.VarChar(100)
+  sizeBytes Int
+  sha256 String @db.Char(64)
+  data Bytes @db.MediumBlob
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([userId, kind])
+}
+model PasswordResetToken {
+  id String @id
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt DateTime?
+  @@index([userId])
+}
+model Session {
+  id String @id
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([userId])
+  @@index([expiresAt])
+}
+model Society {
+  id String @id @default(cuid())
+  name String @db.VarChar(150)
+  address String @db.VarChar(255)
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  units Unit[]
+  memberships SocietyMembership[]
+  eligibility ProviderSocietyEligibility[]
+  requests ServiceRequest[]
+  campaigns BulkCampaign[]
+  complaints Complaint[]
+  blocks Block[]
+  media MediaAsset[]
+}
+model Block {
+  id String @id @default(cuid())
+  societyId String
+  society Society @relation(fields: [societyId], references: [id])
+  name String @db.VarChar(80)
+  createdAt DateTime @default(now())
+  units Unit[]
+  @@unique([societyId, name])
+  @@unique([id, societyId])
+}
+model Unit {
+  id String @id @default(cuid())
+  societyId String
+  society Society @relation(fields: [societyId], references: [id])
+  label String @db.VarChar(80)
+  memberships SocietyMembership[]
+  blockId String?
+  block Block? @relation(fields: [blockId, societyId], references: [id, societyId], onDelete: Restrict, onUpdate: Cascade)
+  houseNumber String? @db.VarChar(80)
+  @@unique([blockId, houseNumber])
+  @@unique([societyId, label])
+}
+model SocietyMembership {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  societyId String
+  society Society @relation(fields: [societyId], references: [id])
+  unitId String?
+  unit Unit? @relation(fields: [unitId], references: [id])
+  approved Boolean @default(false)
+  status MembershipStatus @default(PENDING)
+  reviewedById String? @db.VarChar(191)
+  reviewedAt DateTime?
+  reviewReason String? @db.VarChar(500)
+  @@unique([userId, societyId])
+  @@index([societyId])
+}
+model ProviderProfile {
+  id String @id @default(cuid())
+  userId String @unique
+  user User @relation(fields: [userId], references: [id])
+  businessName String @db.VarChar(150)
+  description String @db.Text
+  available Boolean @default(true)
+  categories ProviderServiceCategory[]
+  eligibility ProviderSocietyEligibility[]
+  invitations ProviderInvitation[]
+  quotations Quotation[]
+  bookings Booking[]
+  offers CampaignOffer[]
+  media MediaAsset[]
+}
+model ServiceCategory {
+  id String @id @default(cuid())
+  name String @unique @db.VarChar(100)
+  active Boolean @default(true)
+  providers ProviderServiceCategory[]
+  requests ServiceRequest[]
+  campaigns BulkCampaign[]
+}
+model ProviderServiceCategory {
+  providerId String
+  provider ProviderProfile @relation(fields: [providerId], references: [id])
+  categoryId String
+  category ServiceCategory @relation(fields: [categoryId], references: [id])
+  @@id([providerId, categoryId])
+  @@index([categoryId])
+}
+model ProviderSocietyEligibility {
+  id String @id @default(cuid())
+  providerId String
+  provider ProviderProfile @relation(fields: [providerId], references: [id])
+  societyId String
+  society Society @relation(fields: [societyId], references: [id])
+  status Verification @default(PENDING)
+  records ProviderVerificationRecord[]
+  @@unique([providerId, societyId])
+  @@index([societyId, status])
+}
+model ProviderVerificationRecord {
+  id String @id @default(cuid())
+  eligibilityId String
+  eligibility ProviderSocietyEligibility @relation(fields: [eligibilityId], references: [id])
+  status Verification
+  reviewerId String
+  reason String @db.Text
+  createdAt DateTime @default(now())
+  @@index([eligibilityId])
+}
+model ServiceRequest {
+  id String @id @default(cuid())
+  residentId String
+  resident User @relation(fields: [residentId], references: [id])
+  societyId String
+  society Society @relation(fields: [societyId], references: [id])
+  categoryId String
+  category ServiceCategory @relation(fields: [categoryId], references: [id])
+  title String @db.VarChar(150)
+  description String @db.Text
+  preferredAt DateTime?
+  status RequestStatus @default(MATCHING)
+  createdAt DateTime @default(now())
+  invitations ProviderInvitation[]
+  quotations Quotation[]
+  booking Booking?
+  complaints Complaint[]
+  media MediaAsset[]
+  @@index([societyId, status, createdAt])
+  @@index([residentId, createdAt])
+  @@index([categoryId])
+}
+model ProviderInvitation {
+  requestId String
+  request ServiceRequest @relation(fields: [requestId], references: [id])
+  providerId String
+  provider ProviderProfile @relation(fields: [providerId], references: [id])
+  @@id([requestId, providerId])
+  @@index([providerId])
+}
+model Quotation {
+  id String @id @default(cuid())
+  requestId String
+  request ServiceRequest @relation(fields: [requestId], references: [id])
+  providerId String
+  provider ProviderProfile @relation(fields: [providerId], references: [id])
+  amountMinor Int
+  scope String @db.Text
+  exclusions String @db.Text
+  durationHours Int
+  proposedAt DateTime
+  status QuoteStatus @default(SUBMITTED)
+  createdAt DateTime @default(now())
+  booking Booking?
+  @@unique([requestId, providerId])
+  @@index([providerId, status])
+}
+model Booking {
+  id String @id @default(cuid())
+  requestId String @unique
+  request ServiceRequest @relation(fields: [requestId], references: [id])
+  quotationId String @unique
+  quotation Quotation @relation(fields: [quotationId], references: [id])
+  providerId String
+  provider ProviderProfile @relation(fields: [providerId], references: [id])
+  status BookingStatus @default(AWAITING_CONFIRMATION)
+  createdAt DateTime @default(now())
+  history BookingStatusHistory[]
+  cash CashPaymentRecord?
+  review Review?
+  @@index([providerId, status])
+}
+model BookingStatusHistory {
+  id String @id @default(cuid())
+  bookingId String
+  booking Booking @relation(fields: [bookingId], references: [id])
+  status BookingStatus
+  actorId String
+  createdAt DateTime @default(now())
+  @@index([bookingId, createdAt])
+}
+model CashPaymentRecord {
+  id String @id @default(cuid())
+  bookingId String @unique
+  booking Booking @relation(fields: [bookingId], references: [id])
+  status CashStatus @default(UNRECORDED)
+  amountMinor Int
+  actorId String?
+  updatedAt DateTime @updatedAt
+}
+model Review {
+  id String @id @default(cuid())
+  bookingId String @unique
+  booking Booking @relation(fields: [bookingId], references: [id])
+  residentId String
+  resident User @relation(fields: [residentId], references: [id])
+  rating Int
+  comment String @db.Text
+  createdAt DateTime @default(now())
+  @@index([residentId])
+}
+model BulkCampaign {
+  id String @id @default(cuid())
+  societyId String
+  society Society @relation(fields: [societyId], references: [id])
+  categoryId String
+  category ServiceCategory @relation(fields: [categoryId], references: [id])
+  title String @db.VarChar(150)
+  description String @db.Text
+  deadline DateTime
+  status CampaignStatus @default(ACTIVE)
+  createdAt DateTime @default(now())
+  participants CampaignParticipation[]
+  offers CampaignOffer[]
+  @@index([societyId, status, deadline])
+}
+model CampaignParticipation {
+  campaignId String
+  campaign BulkCampaign @relation(fields: [campaignId], references: [id])
+  residentId String
+  resident User @relation(fields: [residentId], references: [id])
+  createdAt DateTime @default(now())
+  @@id([campaignId, residentId])
+  @@index([residentId])
+}
+model CampaignOffer {
+  id String @id @default(cuid())
+  campaignId String
+  campaign BulkCampaign @relation(fields: [campaignId], references: [id])
+  providerId String
+  provider ProviderProfile @relation(fields: [providerId], references: [id])
+  amountMinor Int
+  perHome Boolean @default(true)
+  scope String @db.Text
+  validUntil DateTime
+  @@unique([campaignId, providerId])
+}
+model Complaint {
+  id String @id @default(cuid())
+  residentId String
+  resident User @relation(fields: [residentId], references: [id])
+  societyId String
+  society Society @relation(fields: [societyId], references: [id])
+  requestId String?
+  request ServiceRequest? @relation(fields: [requestId], references: [id])
+  subject String @db.VarChar(150)
+  description String @db.Text
+  status ComplaintStatus @default(OPEN)
+  createdAt DateTime @default(now())
+  history ComplaintHistory[]
+  @@index([societyId, status])
+  @@index([residentId])
+}
+model ComplaintHistory {
+  id String @id @default(cuid())
+  complaintId String
+  complaint Complaint @relation(fields: [complaintId], references: [id])
+  actorId String
+  message String @db.Text
+  status ComplaintStatus
+  createdAt DateTime @default(now())
+  @@index([complaintId, createdAt])
+}
+model InAppNotification {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  message String @db.VarChar(255)
+  readAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([userId, readAt, createdAt])
+}
+model AuditLog {
+  id String @id @default(cuid())
+  actorId String
+  actor User @relation(fields: [actorId], references: [id])
+  action String @db.VarChar(100)
+  entityId String @db.VarChar(191)
+  createdAt DateTime @default(now())
+  @@index([actorId, createdAt])
+}
+model MediaAsset {
+  id String @id @default(cuid())
+  ownerId String
+  owner User @relation(fields: [ownerId], references: [id])
+  societyId String
+  society Society @relation(fields: [societyId], references: [id])
+  requestId String?
+  request ServiceRequest? @relation(fields: [requestId], references: [id])
+  providerId String?
+  provider ProviderProfile? @relation(fields: [providerId], references: [id])
+  kind MediaKind
+  originalName String @db.VarChar(150)
+  mimeType String @db.VarChar(100)
+  sizeBytes Int
+  storageKey String @unique @db.VarChar(100)
+  sha256 String @db.Char(64)
+  createdAt DateTime @default(now())
+  @@index([requestId])
+  @@index([providerId, societyId])
+  @@index([ownerId])
+}

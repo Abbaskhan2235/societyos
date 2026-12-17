@@ -1,0 +1,48 @@
+.access-page { padding-top: 35px; padding-bottom: 65px; min-height: 100vh; }
+.access-heading { max-width: 650px; margin: 65px auto 36px; text-align: center; }
+.access-heading h1 { font-size: 40px; }
+.access-heading p { font-size: 14px; }
+.role-access-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.role-access-card { border: 1px solid var(--line); border-radius: 12px; padding: 26px 22px; display: flex; flex-direction: column; background: white; transition: border-color .15s, box-shadow .15s; }
+.role-access-card:hover { border-color: #9abbef; box-shadow: 0 8px 25px #19365c09; }
+.role-access-card h3 { margin: 21px 0 13px; font-size: 18px; }
+.role-access-card p { font-size: 12px; line-height: 1.85; flex: 1; }
+.role-access-link { font-size: 11px; color: var(--blue); font-weight: 600; display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.role-super-admin { border-top: 3px solid #183a64; }
+.role-society-admin { border-top: 3px solid #386eca; }
+.role-resident { border-top: 3px solid #3d947a; }
+.role-provider { border-top: 3px solid #b58b45; }
+.access-notes { max-width: 750px; margin: 30px auto; text-align: center; }
+.access-notes p { font-size: 12px; margin-bottom: 12px; }
+.access-notes a, .registration-admin-note a { color: var(--blue); font-weight: 600; }
+.role-back { display: flex; align-items: center; gap: 8px; margin-bottom: 30px; }
+.registration-admin-note { padding: 12px 15px; background: #f3f7ff; border: 1px solid #e1eafa; border-radius: 8px; font-size: 11px !important; }
+.admin-banner { display: flex; gap: 20px; align-items: flex-start; background: #edf3ff; border: 1px solid #dce7fa; border-radius: 12px; padding: 28px; margin-bottom: 24px; }
+.admin-banner .round-icon { background: white; }
+.admin-banner h2 { font-size: 25px; margin-bottom: 10px; }
+.admin-banner p { font-size: 12px; margin: 0; }
+.admin-banner .section-kicker { font-size: 9px; margin-bottom: 12px; color: var(--blue); }
+.platform-banner { background: #eaf0f8; border-color: #d8e2ef; }
+.admin-section-title { font-size: 19px; margin: 30px 0 20px; }
+.admin-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.admin-module { display: flex; gap: 15px; align-items: flex-start; }
+.admin-module > svg { flex-shrink: 0; color: var(--blue); margin-left: auto; }
+.admin-module h3 { font-size: 15px; margin-bottom: 8px; }
+.admin-module p { font-size: 11px; margin: 0; line-height: 1.8; }
+.admin-module:hover { border-color: #b1c9ee; }
+@media (max-width: 1000px) { .role-access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+  .access-heading { margin-top: 40px; }
+  .access-heading h1 { font-size: 30px; }
+  .admin-modules { grid-template-columns: 1fr; }
+  .admin-banner { padding: 22px; gap: 14px; }
+  .admin-banner h2 { font-size: 21px; }
+  .admin-module { padding: 20px; }
+  .role-access-card { padding: 22px 17px; }
+}
+@media (max-width: 430px) {
+  .role-access-grid { grid-template-columns: 1fr; }
+  .role-access-card h3 { margin-top: 15px; }
+  .access-page { padding-top: 25px; }
+  .admin-banner > .round-icon { display: none; }
+}

@@ -1,0 +1,13 @@
+node_modules/
+.next/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+coverage/
+.local-db-recovery/
+.local-tests/
+.local-db-backups/
+.private-media/

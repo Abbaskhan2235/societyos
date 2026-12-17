@@ -1,0 +1,17 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './app/App.jsx';
+import ErrorBoundary from './app/ErrorBoundary.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
+import { SocietyProvider } from './context/SocietyContext.jsx';
+import './styles/global.css';
+import './styles/roles.css';
+import './styles/architecture.css';
+import './styles/theme.css';
+import './styles/landing-motion.css';
+import './styles/workspace-choice.css';
+import './styles/auth-polish.css';
+import './styles/landing-sections.css';
+import './styles/workspace-motion.css';
+createRoot(document.getElementById('root')).render(<React.StrictMode><ErrorBoundary><BrowserRouter><AuthProvider><SocietyProvider><App/></SocietyProvider></AuthProvider></BrowserRouter></ErrorBoundary></React.StrictMode>);

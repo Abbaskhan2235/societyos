@@ -1,0 +1,49 @@
+/* Shared effects for every role/module. Pointer targets and form state stay stable. */
+.workspace-effects .topbar { background: #f9fdfbdc; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.workspace-effects :is(.panel,.stat-card,.admin-module) { box-shadow: 0 9px 25px -21px #16383235,inset 0 1px 0 #fff; }
+.workspace-effects .profile-shortcut { border-radius: 13px; }
+.workspace-effects :is(.button,.icon-button,.profile-shortcut,.stat-card,.admin-module,.activity-row,.module-tabs a,summary):focus-visible { outline: 2px solid #6f9e82; outline-offset: 4px; }
+.workspace-effects .sidebar :is(a,button):focus-visible { outline: 2px solid #b5e5c6; outline-offset: 3px; }
+.workspace-effects :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus { border-color: #729d82; box-shadow: 0 0 0 3px #b8d9c641; }
+.workspace-effects :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus-visible { outline: 2px solid #8ab79b; outline-offset: 2px; }
+.workspace-effects input[type=file]::file-selector-button { margin-right: 11px; padding: 8px 12px; border: 1px solid #bad5c5; border-radius: 9px; background: #e8f5ec; color: #285e43; font: inherit; cursor: pointer; }
+.workspace-effects :is(.profile-categories label,.review-form,.private-file-item) { border-radius: 12px; }
+.workspace-effects [data-workspace-reveal="pending"] { opacity: 0; translate: 0 14px; }
+.workspace-effects [data-workspace-reveal="visible"] { opacity: 1; translate: 0 0; }
+.workspace-effects [data-workspace-reveal="instant"] { opacity: 1; translate: none; animation: none; transition: border-color .22s ease,box-shadow .22s ease; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-effects [data-workspace-reveal] { transition: opacity .4s ease,translate .4s cubic-bezier(.2,.65,.3,1),border-color .22s ease,box-shadow .22s ease; }
+  .workspace-effects [data-workspace-reveal="visible"] { animation: workspace-surface-enter .35s ease both; }
+  .workspace-effects [data-workspace-reveal="instant"] { transition: border-color .22s ease,box-shadow .22s ease; }
+  .workspace-effects :is(.button,.icon-button,.logout,.sidebar nav a,.module-tabs a,.profile-shortcut,.activity-row,summary,.profile-categories label) { transition: border-color .22s ease,box-shadow .22s ease,background-color .22s ease,color .22s ease; }
+  .workspace-effects :is(input,select,textarea) { transition: border-color .2s ease,box-shadow .2s ease,background-color .2s ease; }
+  .workspace-effects :is(.stat-card .round-icon,.admin-module .round-icon,.resource-card > .round-icon,.profile-image-heading > .round-icon,.sidebar-note > svg) { transition: transform .3s cubic-bezier(.2,.65,.3,1),box-shadow .3s ease; }
+  .workspace-effects :is(.button > svg:not(.spin):not(.auth-submit-spinner),.sidebar nav a > svg,.admin-module > svg,.stat-card small > svg) { transition: transform .25s ease; }
+  .workspace-effects details[open] > form { animation: workspace-surface-enter .25s ease both; }
+  .workspace-effects :is(.alert.success,.alert.error) { animation: workspace-surface-enter .2s ease both; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .workspace-effects :is(.panel,.stat-card,.admin-module):hover,
+  .workspace-effects .panel:focus-within { border-color: #b2d0bd; box-shadow: 0 15px 30px -23px #23534752,inset 0 1px 0 #fff; }
+  .workspace-effects :is(.stat-card,.admin-module,.resource-card,.profile-image-card):hover > .round-icon,
+  .workspace-effects .stat-card:hover .round-icon,
+  .workspace-effects .admin-module:hover .round-icon,
+  .workspace-effects .profile-image-card:hover .profile-image-heading > .round-icon { transform: perspective(500px) translateY(-3px) rotateX(5deg) rotateY(-7deg); box-shadow: 0 12px 18px -12px #23534770,inset 0 1px 0 #fff; }
+  .workspace-effects .button:not(:disabled):not([aria-disabled=true]):hover { box-shadow: 0 8px 19px -10px #16383266,inset 0 1px 0 #ffffff45; }
+  .workspace-effects .button:not(:disabled):not([aria-disabled=true]):hover > svg:not(.spin):not(.auth-submit-spinner),
+  .workspace-effects .stat-card:hover small > svg,
+  .workspace-effects .admin-module:hover > svg { transform: translateX(2px); }
+  .workspace-effects .sidebar nav a:hover { box-shadow: inset 0 0 0 1px #d5f3df2b; }
+  .workspace-effects .sidebar nav a:hover > svg { transform: translateY(-1px) rotate(-4deg); }
+  .workspace-effects .sidebar-note:hover > svg { transform: perspective(400px) rotateY(-8deg); }
+  .workspace-effects .profile-shortcut:hover { background-color: #edf7f0; box-shadow: 0 0 0 5px #edf7f0; }
+  .workspace-effects :is(.activity-row,summary):hover { color: #235347; }
+  .workspace-effects .activity-row:hover { background-color: #f4faf6; }
+  .workspace-effects .profile-categories label:hover { box-shadow: 0 0 0 5px #e8f5ec; }
+  .workspace-effects :is(input:not([type=checkbox]):not([type=radio]),select,textarea):not(:disabled):not(:focus):hover { border-color: #9abcaa; }
+}
+@keyframes workspace-surface-enter { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .workspace-effects [data-workspace-reveal] { opacity: 1; translate: none; animation: none; }
+}

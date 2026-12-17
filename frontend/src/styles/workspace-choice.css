@@ -1,0 +1,83 @@
+/* Only /login gets the three-card composition. Landing role cards stay unchanged. */
+.workspace-choice-page { background: radial-gradient(ellipse at 88% 18%,#d0eddd8c,transparent 48%),radial-gradient(ellipse at 8% 75%,#e3f4e980,transparent 50%),#f5fcf7; }
+.workspace-choice-page .access-page { padding-top: 25px; padding-bottom: 26px; }
+.workspace-access-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: 23px; border-bottom: 1px solid #cfe4d7; }
+.workspace-access-header .super-admin-access { border-radius: 999px; padding: 11px 17px; gap: 9px; border-color: #b7d2c1; background: #ffffffa8; white-space: nowrap; }
+.workspace-access-header .super-admin-access:focus-visible { outline: 2px solid #235347; }
+.workspace-choice-page .access-heading { margin: 25px 0 30px; gap: 28px; }
+.workspace-choice-page .access-heading h1 { font-size: clamp(35px,4vw,51px); line-height: 1.08; letter-spacing: -.05em; margin: 0 0 18px; }
+.workspace-choice-page .access-heading h1 span { display: block; color: #4d856b; }
+.workspace-choice-page .access-heading .section-kicker { font-size: 10px; letter-spacing: 2px; margin-bottom: 18px; }
+.workspace-choice-page .access-heading p:last-child { max-width: 470px; font-size: 14px; margin: 0; }
+.workspace-choice-page .access-heading-art { width: 280px; height: 205px; }
+.workspace-choice-caption { display: flex; align-items: center; gap: 12px; color: #4e7965; font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 18px; }
+.workspace-choice-caption::after { content: ''; height: 1px; flex: 1; background: #d5e7dd; }
+.workspace-choice-page .workspace-role-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+.workspace-choice-page .role-access-card { position: relative; isolation: isolate; overflow: hidden; padding: 29px; min-width: 0; min-height: 315px; border: 1px solid #cee4d6; border-radius: 32px 16px 32px 16px; background: linear-gradient(145deg,#ffffffed,#f5fcf8d9); box-shadow: 0 10px 30px -20px #16383232,inset 0 1px 0 #fff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.workspace-choice-page .role-access-card::before { content: ''; position: absolute; z-index: -1; top: -60px; right: -55px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle,#d5ecdf9e,transparent 72%); pointer-events: none; }
+.workspace-choice-page .role-access-card::after { content: ''; position: absolute; bottom: 0; left: 29px; width: 55px; height: 3px; border-radius: 6px 6px 0 0; background: #8eb69b; pointer-events: none; }
+.workspace-choice-page .role-resident { background: linear-gradient(145deg,#f5fff9f2,#e8f5edd9); }
+.workspace-choice-page .role-card-icon { width: 70px; height: 70px; border-radius: 23px; border-color: #d3e9dc; background: linear-gradient(145deg,#f6fff9,#cce6d6); box-shadow: inset 0 2px 0 #fff,0 8px 16px -10px #23534750; }
+.workspace-choice-page .role-card-tag { position: absolute; top: 30px; right: 25px; max-width: calc(100% - 130px); color: #5b7d6c; font-size: 9px; line-height: 1.4; letter-spacing: .6px; text-align: right; }
+.workspace-choice-page .role-access-card h3 { margin: 25px 0 12px; font-size: 21px; }
+.workspace-choice-page .role-access-card p { font-size: 13px; line-height: 1.75; margin-bottom: 0; }
+.workspace-choice-page .role-access-link { width: 100%; padding-top: 20px; margin-top: 24px; border-top: 1px solid #d9eade; justify-content: space-between; font-size: 12px; }
+.workspace-choice-page .role-access-link svg { width: 34px; height: 34px; padding: 8px; flex-shrink: 0; border: 1px solid #c4ddce; border-radius: 50%; background: #eff8f2; }
+.workspace-choice-page .role-access-card:focus-visible { outline: 2px solid #4d856b; outline-offset: 5px; }
+.workspace-choice-page .access-notes { max-width: 100%; margin: 28px auto 0; padding: 20px 28px; border: 1px solid #dcebe2; border-radius: 18px; background: #ffffff70; }
+.workspace-choice-page .access-notes p { max-width: 760px; margin: 0 auto 10px; font-size: 12px; }
+.workspace-choice-page .access-notes p:last-child { margin-bottom: 0; }
+.workspace-choice-page .access-signup { display: flex; align-items: center; justify-content: space-between; gap: 24px; text-align: left; }
+.workspace-choice-page .access-signup-copy { display: flex; align-items: center; gap: 15px; min-width: 0; }
+.workspace-choice-page .access-signup-icon { display: grid; place-items: center; width: 50px; height: 52px; flex-shrink: 0; border: 1px solid #cce3d5; border-radius: 16px; background: linear-gradient(145deg,#f5fff9,#d8ecdf); color: #2f6b4b; box-shadow: inset 0 1px 0 #fff; }
+.workspace-choice-page .access-signup h2 { font-size: 19px; letter-spacing: -.025em; margin: 0 0 5px; }
+.workspace-choice-page .access-signup p { max-width: none; margin: 0; font-size: 13px; line-height: 1.6; }
+.workspace-choice-page .access-signup .access-signup-button { min-height: 48px; padding: 13px 20px; gap: 13px; flex-shrink: 0; color: #fff; font-size: 13px; border-radius: 13px; box-shadow: 0 7px 18px -11px #0b2b2680,inset 0 1px 0 #ffffff26; }
+.workspace-choice-page .access-signup-button:focus-visible { outline: 2px solid #4d856b; outline-offset: 4px; }
+.workspace-choice-page .access-notes .access-admin-note { max-width: none; margin: 19px 0 0; padding-top: 16px; border-top: 1px solid #dcebe2; font-size: 11px; line-height: 1.75; color: #6b8676; }
+.workspace-choice-page .access-footer { margin-top: 25px; margin-bottom: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-choice-page .access-signup-button svg { transition: transform .25s ease; }
+  .workspace-choice-page .access-heading > div:first-child > * { animation: landing-enter .65s cubic-bezier(.2,.65,.3,1) both; }
+  .workspace-choice-page .access-heading h1 { animation-delay: .07s; }
+  .workspace-choice-page .access-heading p:last-child { animation-delay: .14s; }
+  .workspace-choice-page .role-access-card:not([data-reveal]) { animation: landing-enter .65s cubic-bezier(.2,.65,.3,1) both; }
+  .workspace-choice-page .role-access-card:nth-child(2) { animation-delay: .08s; transition-delay: .06s; }
+  .workspace-choice-page .role-access-card:nth-child(3) { animation-delay: .16s; transition-delay: .12s; }
+  .workspace-choice-page :is(.role-card-icon,.role-access-link svg,.super-admin-access svg) { transition: transform .3s cubic-bezier(.2,.65,.3,1),box-shadow .3s ease; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .workspace-choice-page .access-signup-button:hover svg { transform: translateX(3px); }
+  .workspace-choice-page .role-access-card:hover { border-color: #94bda5; box-shadow: 0 22px 40px -23px #23534755,inset 0 1px 0 #fff; }
+  .workspace-choice-page .role-access-card:hover .role-card-icon { transform: perspective(500px) translateY(-5px) rotateX(6deg) rotateY(-8deg); box-shadow: 0 15px 20px -12px #16383260,inset 0 2px 0 #fff; }
+  .workspace-choice-page .role-access-card:hover .role-access-link svg { transform: translateX(3px); }
+  .workspace-access-header .super-admin-access:hover svg { transform: rotate(-7deg); }
+}
+@media (max-width: 900px) {
+  .workspace-choice-page .workspace-role-grid { gap: 15px; }
+  .workspace-choice-page .role-access-card { padding: 23px; }
+  .workspace-choice-page .role-card-tag { right: 20px; top: 25px; }
+  .workspace-choice-page .role-access-card h3 { font-size: 19px; }
+}
+@media (max-width: 760px) {
+  .workspace-choice-page .access-signup { align-items: stretch; flex-direction: column; gap: 19px; }
+  .workspace-choice-page .access-signup-button { width: 100%; }
+  .workspace-choice-page .workspace-role-grid { grid-template-columns: minmax(0,1fr); max-width: 560px; margin: 0 auto; }
+  .workspace-choice-page .role-access-card { min-height: 0; padding: 27px; }
+  .workspace-choice-page .access-heading { margin-top: 30px; margin-bottom: 30px; }
+  .workspace-choice-page .access-heading-art { width: 170px; height: 165px; }
+  .workspace-choice-page .access-heading h1 { font-size: 36px; }
+  .workspace-choice-page .role-card-tag { top: 28px; right: 27px; }
+  .workspace-choice-page .access-notes { max-width: 560px; padding: 19px; }
+}
+@media (max-width: 520px) {
+  .workspace-access-header { gap: 10px; padding-bottom: 21px; }
+  .workspace-access-header .brand { font-size: 20px; }
+  .workspace-access-header .brand-icon { width: 30px; height: 32px; margin-right: 5px; }
+  .workspace-access-header .super-admin-access { font-size: 11px; padding: 10px 12px; gap: 7px; }
+  .workspace-access-header .super-admin-access svg { width: 14px; }
+  .workspace-choice-page .access-heading { margin-top: 33px; }
+  .workspace-choice-page .access-heading h1 { font-size: 37px; }
+  .workspace-choice-page .access-heading .section-kicker { font-size: 9px; }
+}

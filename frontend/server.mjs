@@ -1,0 +1,11 @@
+import express from 'express';
+import { fileURLToPath } from 'node:url';
+import { dirname, join, extname } from 'node:path';
+import { existsSync } from 'node:fs';
+const root = join(dirname(fileURLToPath(import.meta.url)), 'dist');
+if (!existsSync(join(root, 'index.html'))) throw new Error('Frontend build is missing. Run npm.cmd run build first.');
+const app = express(); app.disable('x-powered-by');
+app.use('/assets', express.static(join(root, 'assets'), { maxAge: '1y', immutable: true }));
+app.use(express.static(root, { setHeaders: response => response.setHeader('Cache-Control', 'no-cache') }));
+app.get('/{*path}', (request,response) => { if (extname(request.path)) return response.status(404).send('Asset not found'); response.setHeader('Cache-Control', 'no-cache'); response.sendFile(join(root,'index.html')); });
+app.listen(Number(process.env.FRONTEND_PORT || 3000), '127.0.0.1', () => console.log('SocietyOS React frontend: http://localhost:3000'));

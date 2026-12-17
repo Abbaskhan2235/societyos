@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Forgot() { return <main className="container section"><div className="panel narrow"><h2>Account recovery</h2><p>Contact your platform administrator to verify your identity and obtain a one-time recovery token. No email, SMS or OTP delivery is configured.</p><div className="actions"><Link href="/reset-password" className="button">I have a recovery token</Link><Link href="/login" className="text-link">Back to sign in</Link></div></div></main>; }

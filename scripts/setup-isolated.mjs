@@ -1,0 +1,13 @@
+import { randomBytes } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+const password = randomBytes(24).toString('hex');
+const sql = `CREATE DATABASE IF NOT EXISTS societyos_web_dev CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS 'societyos_web_dev'@'127.0.0.1' IDENTIFIED BY '${password}';
+ALTER USER 'societyos_web_dev'@'127.0.0.1' IDENTIFIED BY '${password}';
+GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,ALTER,INDEX,DROP,REFERENCES ON societyos_web_dev.* TO 'societyos_web_dev'@'127.0.0.1';`;
+const result = spawnSync(process.env.MYSQL_BIN || 'C:\\xampp\\mysql\\bin\\mysql.exe', ['-h','127.0.0.1','-u','root'], { input: sql, encoding: 'utf8', windowsHide: true });
+if (result.status !== 0) throw new Error('Isolated database setup failed');
+const env = readFileSync('apps/api/.env', 'utf8').replace(/^DATABASE_URL=.*$/m, `DATABASE_URL="mysql://societyos_web_dev:${password}@127.0.0.1:3306/societyos_web_dev"`);
+writeFileSync('apps/api/.env', env);
+console.log('Configured isolated societyos_web_dev database; existing societyos records preserved.');
